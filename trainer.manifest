@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v2026-12-24-05
+# v2026-12-24-08
 
 CACHE:
 index.html
@@ -9,6 +9,3 @@ webkittyjb/include/payloads/Bins/WebRTE.bin
 
 NETWORK:
 *
-
-FALLBACK:
-/ /index.html

@@ -1,6 +1,6 @@
 // sw.js — PS4 Cyber Trainer Service Worker
-// v2026-12-23-16
-const CACHE_NAME = 'ps4-cyber-trainer-v6';
+// v2026-12-24-08
+const CACHE_NAME = 'ps4-cyber-trainer-v7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

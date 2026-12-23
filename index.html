@@ -935,7 +935,6 @@
     document.getElementById('ps4IpInput').value = state.ps4Ip;
     document.getElementById('binPortInput').value = state.binPort;
 
-    // ==================== APPCACHE SYNC UI & PATCH DATE ====================
     function getPatchDateStr() {
       var d = new Date();
       var pad = function(n){ return n < 10 ? '0'+n : ''+n; };
@@ -1057,7 +1056,6 @@
 
       cacheAllOffline(silent);
     }
-    // ======================================================================
 
     window.addEventListener('message', function (ev) {
       if (ev && ev.data && ev.data.type === 'JB_DONE') {
@@ -1819,7 +1817,7 @@
       if (wrap && !silent) wrap.style.display = 'block';
 
       try {
-        var cache = ('caches' in window) ? await caches.open('ps4-cyber-trainer-v6') : null;
+        var cache = ('caches' in window) ? await caches.open('ps4-cyber-trainer-v7') : null;
         if (cache) {
           var _preload = ['./', './index.html', './sw.js', './bundles/index_meta.json'];
           for (var _pi = 0; _pi < _preload.length; _pi++) {
