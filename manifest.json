@@ -1,0 +1,12 @@
+{
+  "name": "PS4 Cyber Trainer",
+  "short_name": "PS4Trainer",
+  "description": "Offline PS4 Trainer — WebRTE, PSFree, WebKitty",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#06080e",
+  "theme_color": "#00f0ff",
+  "icons": []
+}

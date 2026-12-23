@@ -1,0 +1,10 @@
+_backup_cheats_json/
+_psfreejb_old/
+*.bat
+*.ps1
+OFFLINE_AUDIT_REPORT.txt
+OFFLINE_FOLLOWUP.txt
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

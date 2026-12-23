@@ -1,0 +1,26 @@
+CACHE MANIFEST
+# v2026-12-23-10
+
+CACHE:
+index.html
+manifest.json
+payloads/WebRTE.bin
+webkittyjb/index.html
+webkittyjb/include/payloads/Bins/WebRTE.bin
+bundles/index_meta.json
+bundles/cheats_00.json
+bundles/cheats_01.json
+bundles/cheats_02.json
+bundles/cheats_03.json
+bundles/cheats_04.json
+bundles/cheats_05.json
+bundles/cheats_06.json
+bundles/cheats_07.json
+bundles/cheats_08.json
+bundles/cheats_09.json
+
+NETWORK:
+*
+
+FALLBACK:
+/ /index.html
