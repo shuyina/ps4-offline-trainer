@@ -17,7 +17,9 @@
       --text-muted: #7b8ba8;
       --border-dim: #1e2b45;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg-dark);
       background-image:
@@ -31,6 +33,7 @@
       min-height: 100vh;
       padding: 16px;
     }
+
     .cyber-header {
       text-align: center;
       padding: 18px 16px;
@@ -40,6 +43,7 @@
       border-radius: 10px;
       margin-bottom: 14px;
     }
+
     .cyber-title {
       font-size: clamp(1.35rem, 2.6vw, 2.1rem);
       font-weight: 900;
@@ -48,18 +52,21 @@
       color: var(--neon-yellow);
       text-shadow: 0 0 10px rgba(252, 238, 10, 0.55), 2px 2px 0px var(--neon-pink);
     }
+
     .cyber-subtitle {
       font-size: 0.85rem;
       color: var(--neon-blue);
       margin-top: 4px;
       letter-spacing: 1px;
     }
+
     .hud-bar {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .hud-box {
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -73,12 +80,14 @@
     }
     .hud-box.pink { border-left-color: var(--neon-pink); }
     .hud-box.yellow { border-left-color: var(--neon-yellow); }
+
     .hud-label {
       font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 1px;
       color: var(--text-muted);
     }
+
     .hud-value {
       font-size: 0.9rem;
       font-weight: 700;
@@ -87,6 +96,7 @@
       gap: 8px;
       flex-wrap: wrap;
     }
+
     .dot {
       width: 9px;
       height: 9px;
@@ -99,6 +109,7 @@
       background: var(--neon-green);
       box-shadow: 0 0 8px var(--neon-green);
     }
+
     input[type="text"], select {
       background: #080c16;
       border: 1px solid var(--border-dim);
@@ -112,6 +123,7 @@
       border-color: var(--neon-yellow);
       box-shadow: 0 0 8px rgba(252, 238, 10, 0.3);
     }
+
     .btn {
       cursor: pointer;
       border: 1px solid var(--neon-blue);
@@ -134,6 +146,7 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.6);
       outline: none;
     }
+
     .btn-pink {
       border-color: var(--neon-pink);
       background: rgba(255, 0, 127, 0.12);
@@ -144,6 +157,7 @@
       color: #fff;
       box-shadow: 0 0 14px rgba(255, 0, 127, 0.7);
     }
+
     .btn-yellow {
       border-color: var(--neon-yellow);
       background: rgba(252, 238, 10, 0.1);
@@ -154,6 +168,7 @@
       color: #090b10;
       box-shadow: 0 0 14px rgba(252, 238, 10, 0.7);
     }
+
     .btn-green {
       border-color: var(--neon-green);
       background: rgba(0, 255, 157, 0.12);
@@ -164,6 +179,7 @@
       color: #05110b;
       box-shadow: 0 0 14px rgba(0, 255, 157, 0.65);
     }
+
     .toolbar-panel {
       background: var(--bg-panel);
       border: 1px solid var(--border-dim);
@@ -176,12 +192,14 @@
       justify-content: space-between;
       gap: 10px;
     }
+
     .fw-group, .jb-group, .action-group {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 7px;
     }
+
     .group-tag {
       font-size: 0.74rem;
       font-weight: 800;
@@ -189,6 +207,7 @@
       color: var(--neon-yellow);
       margin-right: 2px;
     }
+
     .exploit-drawer {
       display: none;
       background: var(--bg-panel);
@@ -213,12 +232,14 @@
       border-radius: 6px;
       background: #04060b;
     }
+
     .telemetry-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
       gap: 10px;
       margin-bottom: 14px;
     }
+
     .tele-card {
       background: linear-gradient(150deg, #0e1526, #090d18);
       border: 1px solid var(--border-dim);
@@ -245,6 +266,7 @@
     }
     .tele-main { font-size: 1.18rem; font-weight: 900; color: #fff; }
     .tele-sub { font-size: 0.73rem; color: #94a3b8; margin-top: 3px; }
+
     .search-panel {
       background: var(--bg-panel);
       border: 1px solid rgba(252, 238, 10, 0.35);
@@ -252,7 +274,9 @@
       padding: 14px;
       margin-bottom: 16px;
     }
+
     .search-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+
     .search-input {
       flex: 1;
       min-width: 240px;
@@ -260,6 +284,7 @@
       padding: 10px 14px !important;
       border-color: rgba(252, 238, 10, 0.5) !important;
     }
+
     .stats-strip {
       display: flex;
       flex-wrap: wrap;
@@ -267,7 +292,9 @@
       justify-content: space-between;
       gap: 10px;
     }
+
     .filter-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
     .live-filter-summary {
       font-size: 0.8rem;
       color: var(--text-muted);
@@ -277,6 +304,7 @@
       border-radius: 5px;
     }
     .live-filter-summary b { color: var(--neon-yellow); }
+
     .cache-progress-wrap {
       display: none;
       margin-top: 10px;
@@ -304,6 +332,7 @@
       color: #fff;
       text-shadow: 0 1px 2px #000;
     }
+
     .workspace {
       display: grid;
       grid-template-columns: 1fr 420px;
@@ -313,11 +342,13 @@
     @media (max-width: 1024px) {
       .workspace { grid-template-columns: 1fr; }
     }
+
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 14px;
     }
+
     .game-card {
       background: var(--bg-card);
       border: 1px solid var(--border-dim);
@@ -329,6 +360,7 @@
       transition: border-color 0.15s ease;
     }
     .game-card:hover { border-color: rgba(0, 240, 255, 0.5); }
+
     .game-card.card-matched {
       border: 2px solid var(--neon-yellow);
       box-shadow:
@@ -337,6 +369,7 @@
         inset 0 0 14px rgba(252, 238, 10, 0.08);
       background: linear-gradient(160deg, #1a1830 0%, #0f172a 100%);
     }
+
     .match-banner {
       background: linear-gradient(90deg, var(--neon-pink), #ff5500);
       color: #fff;
@@ -350,6 +383,7 @@
       align-items: center;
       justify-content: space-between;
     }
+
     .mismatch-banner {
       background: rgba(255, 255, 255, 0.05);
       border: 1px dashed #64748b;
@@ -359,7 +393,9 @@
       padding: 4px 8px;
       border-radius: 4px;
     }
+
     .card-top { display: flex; gap: 12px; }
+
     .cover-box {
       width: 74px;
       height: 96px;
@@ -380,6 +416,7 @@
       position: relative;
       z-index: 2;
     }
+
     .cyber-fallback-cover {
       position: absolute;
       inset: 0;
@@ -422,7 +459,9 @@
       word-break: break-word;
     }
     .fb-id { font-family: monospace; font-size: 0.56rem; color: #94a3b8; }
+
     .card-meta { flex: 1; min-width: 0; }
+
     .game-title {
       font-size: 0.95rem;
       font-weight: 800;
@@ -433,6 +472,7 @@
       justify-content: space-between;
       gap: 6px;
     }
+
     .fav-btn {
       background: none;
       border: none;
@@ -458,7 +498,9 @@
       filter: drop-shadow(0 0 6px rgba(255, 0, 127, 0.8));
     }
     .fav-btn.active svg { fill: var(--neon-pink); stroke: var(--neon-pink); }
+
     .meta-tags-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-bottom: 5px; }
+
     .plat-tag {
       font-size: 0.66rem;
       font-weight: 900;
@@ -473,6 +515,7 @@
       color: #ff7ab8;
       border-color: rgba(255, 0, 127, 0.38);
     }
+
     .cusa-tag {
       display: inline-block;
       font-family: monospace;
@@ -483,8 +526,10 @@
       padding: 2px 6px;
       border-radius: 4px;
     }
+
     .card-counts-line { font-size: 0.72rem; color: #94a3b8; margin-bottom: 6px; }
     .card-counts-line b { color: var(--neon-green); }
+
     .fmt-badges { display: flex; gap: 4px; flex-wrap: wrap; }
     .fmt-badge {
       font-size: 0.63rem;
@@ -496,6 +541,7 @@
     .fmt-JSON { background: rgba(0, 240, 255, 0.18); color: var(--neon-blue); border: 1px solid rgba(0, 240, 255, 0.4); }
     .fmt-SHN  { background: rgba(252, 238, 10, 0.18); color: var(--neon-yellow); border: 1px solid rgba(252, 238, 10, 0.4); }
     .fmt-MC4  { background: rgba(255, 0, 127, 0.18); color: #ff6eb5; border: 1px solid rgba(255, 0, 127, 0.4); }
+
     .versions-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -503,6 +549,7 @@
       padding-top: 6px;
       border-top: 1px solid rgba(255, 255, 255, 0.06);
     }
+
     .ver-pill {
       cursor: pointer;
       font-family: monospace;
@@ -529,6 +576,7 @@
     }
     .ver-pill.ver-mismatch { opacity: 0.52; border-style: dashed; }
     .ver-cnt { font-size: 0.67rem; color: var(--neon-green); margin-left: 3px; pointer-events: none; }
+
     .injector-panel {
       background: var(--bg-panel);
       border: 1px solid var(--neon-blue);
@@ -538,6 +586,7 @@
       position: sticky;
       top: 14px;
     }
+
     .injector-header {
       border-bottom: 1px solid var(--border-dim);
       padding-bottom: 10px;
@@ -545,7 +594,9 @@
     }
     .injector-title { font-size: 1rem; font-weight: 800; color: var(--neon-yellow); }
     .injector-sub { font-size: 0.77rem; color: var(--text-muted); margin-top: 3px; }
+
     .source-selector { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+
     .cheat-list {
       max-height: 400px;
       overflow-y: auto;
@@ -555,6 +606,7 @@
       padding-right: 4px;
       margin-bottom: 12px;
     }
+
     .cheat-item {
       background: #090d18;
       border: 1px solid #1b2740;
@@ -569,8 +621,10 @@
       border-color: var(--neon-pink);
       box-shadow: inset 0 0 10px rgba(255, 0, 127, 0.18);
     }
+
     .cheat-name { font-size: 0.85rem; font-weight: 600; color: #f1f5f9; }
     .cheat-meta { font-size: 0.7rem; color: var(--text-muted); font-family: monospace; }
+
     .switch {
       position: relative;
       display: inline-block;
@@ -608,6 +662,7 @@
       transform: translateX(20px);
       background-color: var(--neon-yellow);
     }
+
     .console-box {
       background: #04060b;
       border: 1px solid #1a2438;
@@ -626,10 +681,11 @@
   </style>
 </head>
 <body>
+
   <header class="cyber-header">
     <div class="cyber-title">HEN CHEATS x NIGHT KING PS4 TRAINER</div>
     <div class="cyber-subtitle">
-      WebRTE Port 771 Auto-Detector • PSFree + Lapse • WebKitty • Full Format Telemetry
+      WebRTE Port 771 Auto-Detector • PSFree + Lapse Online • Local WebKitty • Full Format Telemetry
     </div>
   </header>
 
@@ -728,21 +784,25 @@
       <div class="tele-main" id="teleTotalGames">0</div>
       <div class="tele-sub" id="telePlatformSub">PS4: 0 • PS5: 0 • Covers: 0</div>
     </div>
+
     <div class="tele-card" id="cardFmtJSON" onclick="quickFormatFilter('JSON')">
       <div class="tele-head"><span>FORMAT JSON</span><span class="fmt-badge fmt-JSON">JSON</span></div>
       <div class="tele-main" id="teleJsonFiles" style="color:var(--neon-blue);">0 Fail</div>
       <div class="tele-sub" id="teleJsonSub">0 Game Titles • 0 Cheat Mods</div>
     </div>
+
     <div class="tele-card" id="cardFmtSHN" onclick="quickFormatFilter('SHN')">
       <div class="tele-head"><span>FORMAT SHN</span><span class="fmt-badge fmt-SHN">SHN</span></div>
       <div class="tele-main" id="teleShnFiles" style="color:var(--neon-yellow);">0 Fail</div>
       <div class="tele-sub" id="teleShnSub">0 Game Titles • 0 Cheat Mods</div>
     </div>
+
     <div class="tele-card" id="cardFmtMC4" onclick="quickFormatFilter('MC4')">
       <div class="tele-head"><span>FORMAT MC4</span><span class="fmt-badge fmt-MC4">MC4</span></div>
       <div class="tele-main" id="teleMc4Files" style="color:#ff6eb5;">0 Fail</div>
       <div class="tele-sub" id="teleMc4Sub">0 Titles (0 XML / 0 AES)</div>
     </div>
+
     <div class="tele-card" onclick="quickFormatFilter('ALL')">
       <div class="tele-head"><span>INDIVIDUAL CHEAT CODES</span><span style="color:var(--neon-yellow);">MODS</span></div>
       <div class="tele-main" id="teleTotalCheats" style="color:var(--neon-green);">0 Mods</div>
@@ -752,7 +812,13 @@
 
   <section class="search-panel">
     <div class="search-row">
-      <input type="text" id="searchInput" class="search-input" placeholder="Cari nama game, CUSA / PPSA ID, atau creator..." oninput="onSearchInput()" />
+      <input
+        type="text"
+        id="searchInput"
+        class="search-input"
+        placeholder="Cari nama game, CUSA / PPSA ID, atau creator..."
+        oninput="onSearchInput()"
+      />
       <select id="platformFilter" onchange="onFilterChange()">
         <option value="ALL">Semua Konsol (PS4 + PS5)</option>
         <option value="PS4">PS4 Sahaja (CUSA)</option>
@@ -765,12 +831,14 @@
         <option value="MC4">MC4 Sahaja</option>
       </select>
     </div>
+
     <div class="stats-strip">
       <div class="filter-pills">
         <button type="button" class="btn active" id="tabAll" onclick="setTab('ALL')">All Games</button>
         <button type="button" class="btn btn-yellow" id="tabMatched" onclick="setTab('MATCHED')">Running &amp; Matched</button>
         <button type="button" class="btn btn-pink" id="tabFav" onclick="setTab('FAV')">Favorites</button>
       </div>
+
       <div class="live-filter-summary" id="liveFilterSummary">
         Memaparkan: <b>0</b> Game • <b>0</b> Versi • <b>0</b> Fail • <b>0</b> Cheat Mods
       </div>
@@ -786,21 +854,26 @@
         </button>
       </div>
     </div>
+
     <aside class="injector-panel">
       <div class="injector-header">
         <div class="injector-title" id="injTitle">Pilih Game &amp; Versi</div>
         <div class="injector-sub" id="injSub">Klik mana-mana versi pada kad untuk papar senarai cheat.</div>
       </div>
+
       <div id="sourceSelector" class="source-selector"></div>
+
       <div id="cheatList" class="cheat-list">
         <div style="color:var(--text-muted); font-size:0.84rem; text-align:center; padding:24px 0;">
           Tiada fail cheat dipilih.
         </div>
       </div>
+
       <div style="display:flex; gap:8px; margin-bottom:12px;">
         <button type="button" class="btn btn-pink" style="flex:1;" onclick="injectSelectedCheats()">Re-Inject Active Cheats</button>
         <button type="button" class="btn" onclick="disableAllActiveCheats()">Reset OFF</button>
       </div>
+
       <div class="hud-label" style="margin-bottom:4px;">Live WebRTE Console</div>
       <div id="consoleBox" class="console-box"></div>
     </aside>
@@ -812,11 +885,6 @@
     var PAGE_SIZE = 60;
     var DEFAULT_BASE = 4194304; // 0x400000
 
-    // ============================================================
-    // PSFree: Menggunakan URL awam yang anda tetapkan.
-    // Jika mahu 100% offline, muat turun https://github.com/kmeps4/PSFree
-    // ke folder ./psfreejb/ dan tukar externalUrl -> localUrl: './psfreejb/index.html'
-    // ============================================================
     var LOCAL_EXPLOITS = {
       psfree: {
         name: 'PSFree + Lapse (Online)',
@@ -844,7 +912,15 @@
       globalStats: null,
       favorites: new Set(JSON.parse(localStorage.getItem('ps4_favs') || '[]')),
       installedVerMap: JSON.parse(localStorage.getItem('ps4_installed_vers') || '{}'),
-      running: { connected: false, pid: null, processName: null, cusa: null, version: null, baseAddress: DEFAULT_BASE, mappings: [] },
+      running: {
+        connected: false,
+        pid: null,
+        processName: null,
+        cusa: null,
+        version: null,
+        baseAddress: DEFAULT_BASE,
+        mappings: []
+      },
       gamesMap: new Map(),
       loadedShards: new Map(),
       localCheats: new Map(),
@@ -887,7 +963,7 @@
     function escHtml(s) {
       var d = document.createElement('div');
       d.textContent = String(s == null ? '' : s);
-      return d.innerHTML.replace(/"/g, '"');
+      return d.innerHTML.replace(/"/g, '&quot;');
     }
 
     function logMsg(msg, cls) {
@@ -1141,7 +1217,9 @@
         }
 
         state.gamesMap.set(g.id, {
-          id: g.id, name: g.name || g.id, platform: platform,
+          id: g.id,
+          name: g.name || g.id,
+          platform: platform,
           shard: g.shard != null ? g.shard : 0,
           cover: g.cover != null ? g.cover : 1,
           versions: vMap
@@ -1150,8 +1228,13 @@
 
       if (!state.globalStats) {
         state.globalStats = {
-          games: meta.games.length, ps4_games: ps4Cnt, ps5_games: ps5Cnt,
-          covers: covCnt, versions: verCnt, files: meta.total_files || fileCnt, cheats: cheatCnt,
+          games: meta.games.length,
+          ps4_games: ps4Cnt,
+          ps5_games: ps5Cnt,
+          covers: covCnt,
+          versions: verCnt,
+          files: meta.total_files || fileCnt,
+          cheats: cheatCnt,
           formats: {
             JSON: { files: calcFmt.JSON.files, titles: calcFmt.JSON.titles.size, cheats: calcFmt.JSON.cheats },
             SHN:  { files: calcFmt.SHN.files,  titles: calcFmt.SHN.titles.size,  cheats: calcFmt.SHN.cheats },
@@ -1266,7 +1349,8 @@
           credits: Array.isArray(data.credits) ? data.credits.join(', ') : (data.credits || 'Unknown'),
           mods: (data.mods || []).map(function(mod) {
             return {
-              name: mod.name || 'Unnamed Cheat', type: mod.type || 'checkbox',
+              name: mod.name || 'Unnamed Cheat',
+              type: mod.type || 'checkbox',
               memory: (mod.memory || []).map(function(mem) {
                 return {
                   section: Number(mem.section || 0),
@@ -1293,7 +1377,8 @@
             credits: tr.getAttribute('Moder') || 'Unknown',
             mods: Array.from(doc.querySelectorAll('Cheat')).map(function(ch) {
               return {
-                name: ch.getAttribute('Text') || 'Unnamed Cheat', type: 'checkbox',
+                name: ch.getAttribute('Text') || 'Unnamed Cheat',
+                type: 'checkbox',
                 memory: Array.from(ch.querySelectorAll('Cheatline')).map(function(cl) {
                   return {
                     section: Number((cl.querySelector('Section') && cl.querySelector('Section').textContent) || 0),
