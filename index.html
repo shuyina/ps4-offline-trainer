@@ -722,6 +722,9 @@
       <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">
         Latest Update: <b id="latestUpdateText" style="color:var(--neon-blue);">23.12.2026</b>
       </div>
+      <div style="font-size:0.72rem; color:var(--text-muted); margin-top:2px;">
+        Patch: <b id="patchDateText" style="color:var(--neon-green);">—</b>
+      </div>
     </div>
   </section>
 
@@ -756,6 +759,7 @@
       <button type="button" class="btn" onclick="document.getElementById('folderPicker').click()">Import Folder</button>
       <button type="button" class="btn" id="showAllBtn" onclick="showAllCheatsInDrawer()">Show All Cheats</button>
       <button type="button" class="btn btn-yellow" onclick="cacheAllOffline()">Cache Semua Offline</button>
+      <button type="button" class="btn btn-green" onclick="syncAppCacheNow()">Sync Now</button>
     </div>
 
     <div id="cacheProgressWrap" class="cache-progress-wrap" style="width:100%;">
@@ -931,6 +935,131 @@
     document.getElementById('ps4IpInput').value = state.ps4Ip;
     document.getElementById('binPortInput').value = state.binPort;
 
+    // ==================== APPCACHE SYNC UI & PATCH DATE ====================
+    function getPatchDateStr() {
+      var d = new Date();
+      var pad = function(n){ return n < 10 ? '0'+n : ''+n; };
+      return pad(d.getDate()) + '.' + pad(d.getMonth()+1) + '.' + d.getFullYear() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+    }
+
+    function savePatchDate() {
+      var s = getPatchDateStr();
+      localStorage.setItem('last_sync_patch', s);
+      var el = document.getElementById('patchDateText');
+      if (el) el.textContent = s;
+    }
+
+    function showSyncProgress(msg, pct) {
+      var wrap = document.getElementById('cacheProgressWrap');
+      var bar = document.getElementById('cacheProgressBar');
+      var txt = document.getElementById('cacheProgressText');
+      if (!wrap) return;
+      wrap.style.display = 'block';
+      if (bar) bar.style.width = (pct || 0) + '%';
+      if (txt) txt.textContent = msg + ' (' + (pct || 0) + '%)';
+    }
+
+    function hideSyncProgress() {
+      var wrap = document.getElementById('cacheProgressWrap');
+      if (wrap) wrap.style.display = 'none';
+    }
+
+    function setCacheStatus(text, color) {
+      var el = document.getElementById('cacheStatusText');
+      if (el) {
+        el.textContent = text;
+        if (color) el.style.color = color;
+      }
+    }
+
+    function initSyncUI() {
+      var patchEl = document.getElementById('patchDateText');
+      if (patchEl) patchEl.textContent = localStorage.getItem('last_sync_patch') || '—';
+
+      var appCache = window.applicationCache;
+
+      if (appCache) {
+        appCache.addEventListener('checking', function() {
+          setCacheStatus('Checking update...', 'var(--neon-blue)');
+          showSyncProgress('Checking manifest', 0);
+        });
+
+        appCache.addEventListener('downloading', function() {
+          setCacheStatus('Downloading update...', 'var(--neon-yellow)');
+          showSyncProgress('Downloading', 5);
+        });
+
+        appCache.addEventListener('progress', function(e) {
+          if (e && e.loaded && e.total) {
+            var pct = Math.round((e.loaded / e.total) * 100);
+            showSyncProgress('Caching files', pct);
+          }
+        });
+
+        appCache.addEventListener('updateready', function() {
+          showSyncProgress('Update ready', 100);
+          savePatchDate();
+          setCacheStatus('100% OFFLINE READY', 'var(--neon-green)');
+          try { appCache.swapCache(); } catch (e) {}
+          setTimeout(hideSyncProgress, 1500);
+        });
+
+        appCache.addEventListener('cached', function() {
+          savePatchDate();
+          setCacheStatus('100% OFFLINE READY', 'var(--neon-green)');
+          hideSyncProgress();
+        });
+
+        appCache.addEventListener('noupdate', function() {
+          setCacheStatus('Offline cache OK', 'var(--neon-green)');
+          hideSyncProgress();
+        });
+
+        appCache.addEventListener('error', function() {
+          setCacheStatus('Offline mode (AppCache error)', 'var(--neon-yellow)');
+          hideSyncProgress();
+        });
+
+        if (appCache.status === appCache.IDLE && !navigator.onLine) {
+          setCacheStatus('Offline (Local Cache)', 'var(--neon-green)');
+        }
+      }
+
+      window.addEventListener('online', function() {
+        logMsg('Internet kembali online. Sync automatik...', 'log-ok');
+        syncAppCacheNow(true);
+      });
+
+      window.addEventListener('offline', function() {
+        setCacheStatus('Offline (Local Cache)', 'var(--neon-green)');
+        logMsg('Internet diputuskan. Mod offline aktif.', 'log-warn');
+      });
+
+      if (!navigator.onLine) {
+        setCacheStatus('Offline (Local Cache)', 'var(--neon-green)');
+      }
+    }
+
+    function syncAppCacheNow(silent) {
+      if (!navigator.onLine) {
+        if (!silent) logMsg('Tiada internet. Menggunakan cache tempatan.', 'log-warn');
+        setCacheStatus('Offline (Local Cache)', 'var(--neon-green)');
+        return;
+      }
+
+      var appCache = window.applicationCache;
+      if (appCache) {
+        try {
+          appCache.update();
+          setCacheStatus('Syncing...', 'var(--neon-blue)');
+        } catch (e) {}
+      }
+
+      // Sync bundle ke IndexedDB juga
+      cacheAllOffline(silent);
+    }
+    // ======================================================================
+
     window.addEventListener('message', function (ev) {
       if (ev && ev.data && ev.data.type === 'JB_DONE') {
         sessionStorage.setItem('jbDone', '1');
@@ -968,6 +1097,7 @@
 
     function logMsg(msg, cls) {
       var box = document.getElementById('consoleBox');
+      if (!box) return;
       var time = new Date().toLocaleTimeString('en-GB', { hour12: false });
       var line = document.createElement('div');
       if (cls) line.className = cls;
@@ -1684,11 +1814,11 @@
       }
     }
 
-    async function cacheAllOffline() {
+    async function cacheAllOffline(silent) {
       var wrap = document.getElementById('cacheProgressWrap');
       var bar = document.getElementById('cacheProgressBar');
       var txt = document.getElementById('cacheProgressText');
-      wrap.style.display = 'block';
+      if (wrap && !silent) wrap.style.display = 'block';
 
       try {
         var cache = ('caches' in window) ? await caches.open('ps4-cyber-trainer-v5') : null;
@@ -1701,32 +1831,43 @@
 
         var totalSteps = state.numShards + 1;
         var metaRes = await fetch('./bundles/index_meta.json', { cache: 'no-cache' });
-        if (!metaRes.ok) throw new Error('index_meta.json tidak dijumpai.');
-        var meta = await metaRes.json();
-        await idbPutBundle('meta', meta);
+        if (metaRes.ok) {
+          var meta = await metaRes.json();
+          await idbPutBundle('meta', meta);
+          if (!state.globalStats) applyIndexMeta(meta);
+        } else if (!navigator.onLine) {
+          var cachedMeta = await idbGetBundle('meta');
+          if (cachedMeta) applyIndexMeta(cachedMeta);
+        }
 
         for (var i = 0; i < state.numShards; i++) {
           var pad = String(i).padStart(2, '0');
           var url = './bundles/cheats_' + pad + '.json';
-          var sRes = await fetch(url, { cache: 'no-cache' });
-          if (sRes.ok) {
-            if (cache) await cache.put(url, sRes.clone());
-            var shardJson = await sRes.json();
-            state.loadedShards.set(i, shardJson);
-            await idbPutBundle('shard_' + i, shardJson);
+          try {
+            var sRes = await fetch(url, { cache: 'no-cache' });
+            if (sRes.ok) {
+              if (cache) await cache.put(url, sRes.clone());
+              var shardJson = await sRes.json();
+              state.loadedShards.set(i, shardJson);
+              await idbPutBundle('shard_' + i, shardJson);
+            }
+          } catch (e) {
+            var fromIdb = await idbGetBundle('shard_' + i);
+            if (fromIdb) state.loadedShards.set(i, fromIdb);
           }
           var pct = Math.round(((i + 2) / totalSteps) * 100);
-          bar.style.width = pct + '%';
-          txt.textContent = 'Offline Caching Bundle: ' + (i + 1) + ' / ' + state.numShards + ' (' + pct + '%)';
+          if (bar) bar.style.width = pct + '%';
+          if (txt && !silent) txt.textContent = 'Offline Caching Bundle: ' + (i + 1) + ' / ' + state.numShards + ' (' + pct + '%)';
         }
 
+        savePatchDate();
         var totalF = (state.globalStats && state.globalStats.files) || 0;
-        document.getElementById('cacheStatusText').textContent = '100% CACHED OFFLINE (' + totalF.toLocaleString() + ' Fail)';
-        logMsg('Semua ' + state.numShards + ' bundle siap di-cache offline!', 'log-ok');
+        setCacheStatus('100% OFFLINE READY (' + totalF.toLocaleString() + ' Fail)', 'var(--neon-green)');
+        if (!silent) logMsg('Semua ' + state.numShards + ' bundle siap di-cache offline!', 'log-ok');
       } catch (err) {
-        logMsg('Ralat Offline Cache: ' + err.message, 'log-err');
+        if (!silent) logMsg('Ralat Offline Cache: ' + err.message, 'log-err');
       } finally {
-        setTimeout(function() { wrap.style.display = 'none'; }, 1800);
+        if (wrap && !silent) setTimeout(function() { wrap.style.display = 'none'; }, 1800);
       }
     }
 
@@ -2014,6 +2155,8 @@
     }
 
     async function boot() {
+      initSyncUI();
+
       if ('serviceWorker' in navigator && location.protocol === 'https:') {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).then(function(reg) {
           reg.update();
@@ -2052,11 +2195,11 @@
       var cachedShards = await idbCountCachedShards();
       var totalF = (state.globalStats && state.globalStats.files) || 0;
       if (cachedShards >= state.numShards && state.numShards > 0) {
-        document.getElementById('cacheStatusText').textContent = '100% OFFLINE READY (' + totalF.toLocaleString() + ' Fail)';
+        setCacheStatus('100% OFFLINE READY (' + totalF.toLocaleString() + ' Fail)', 'var(--neon-green)');
       } else if (cachedShards > 0) {
-        document.getElementById('cacheStatusText').textContent = 'Partial Cache (' + cachedShards + '/' + state.numShards + ' Bundle)';
+        setCacheStatus('Partial Cache (' + cachedShards + '/' + state.numShards + ' Bundle)', 'var(--neon-yellow)');
       } else {
-        document.getElementById('cacheStatusText').textContent = 'Online (Klik Cache Semua Offline)';
+        setCacheStatus(navigator.onLine ? 'Online (Auto Sync...)' : 'Offline (Local Cache)', 'var(--neon-yellow)');
       }
 
       renderGames();
@@ -2067,6 +2210,14 @@
 
       if (loadedMeta) {
         setTimeout(function() { preloadAllShardsBackground(); }, 600);
+      }
+
+      if (navigator.onLine) {
+        setTimeout(function() {
+          try {
+            if (window.applicationCache) window.applicationCache.update();
+          } catch (e) {}
+        }, 1000);
       }
     }
 

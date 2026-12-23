@@ -1,5 +1,5 @@
 CACHE MANIFEST
-# v2026-12-23-10
+# v2026-12-23-11
 
 CACHE:
 index.html
@@ -18,6 +18,26 @@ bundles/cheats_06.json
 bundles/cheats_07.json
 bundles/cheats_08.json
 bundles/cheats_09.json
+psfreejb/index.html
+psfreejb/config.mjs
+psfreejb/psfree.mjs
+psfreejb/lapse.mjs
+psfreejb/send.mjs
+psfreejb/alert.mjs
+psfreejb/goldhen.bin
+psfreejb/aio_patches.bin
+psfreejb/psfree_lapse.cache
+psfreejb/kpatch/900.elf
+psfreejb/rop/900.mjs
+psfreejb/module/chain.mjs
+psfreejb/module/constants.mjs
+psfreejb/module/int64.mjs
+psfreejb/module/mem.mjs
+psfreejb/module/memtools.mjs
+psfreejb/module/offset.mjs
+psfreejb/module/rw.mjs
+psfreejb/module/utils.mjs
+psfreejb/module/view.mjs
 
 NETWORK:
 *
