@@ -1,10 +1,12 @@
 // sw.js — PS4 Cyber Trainer Service Worker
-// v2026-12-23-10
-const CACHE_NAME = 'ps4-cyber-trainer-v5';
+// v2026-12-23-16
+const CACHE_NAME = 'ps4-cyber-trainer-v6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './webkittyjb/index.html',
+  './webkittyjb/include/payloads/Bins/WebRTE.bin',
   './bundles/index_meta.json',
   './bundles/cheats_00.json',
   './bundles/cheats_01.json',
@@ -15,10 +17,7 @@ const ASSETS_TO_CACHE = [
   './bundles/cheats_06.json',
   './bundles/cheats_07.json',
   './bundles/cheats_08.json',
-  './bundles/cheats_09.json',
-  './payloads/WebRTE.bin',
-  './webkittyjb/index.html',
-  './webkittyjb/include/payloads/Bins/WebRTE.bin'
+  './bundles/cheats_09.json'
 ];
 
 self.addEventListener('install', (event) => {

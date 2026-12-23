@@ -1055,7 +1055,6 @@
         } catch (e) {}
       }
 
-      // Sync bundle ke IndexedDB juga
       cacheAllOffline(silent);
     }
     // ======================================================================
@@ -1788,8 +1787,7 @@
       localStorage.setItem('ps4_bin_port', port);
 
       var candidates = [
-        './webkittyjb/include/payloads/Bins/WebRTE.bin',
-        './payloads/webrte_' + fw + '.bin'
+        './webkittyjb/include/payloads/Bins/WebRTE.bin'
       ];
       logMsg('Menghantar payload WebRTE (FW ' + fw + ') ke ' + ip + ':' + port + '...', 'log-warn');
       try {
@@ -1821,7 +1819,7 @@
       if (wrap && !silent) wrap.style.display = 'block';
 
       try {
-        var cache = ('caches' in window) ? await caches.open('ps4-cyber-trainer-v5') : null;
+        var cache = ('caches' in window) ? await caches.open('ps4-cyber-trainer-v6') : null;
         if (cache) {
           var _preload = ['./', './index.html', './sw.js', './bundles/index_meta.json'];
           for (var _pi = 0; _pi < _preload.length; _pi++) {
