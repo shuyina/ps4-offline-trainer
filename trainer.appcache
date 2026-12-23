@@ -1,22 +1,11 @@
 CACHE MANIFEST
-# v2026-12-23-16
+# v2026-12-24-02
 
 CACHE:
 index.html
 manifest.json
-webkittyjb/index.html
 webkittyjb/include/payloads/Bins/WebRTE.bin
-bundles/index_meta.json
-bundles/cheats_00.json
-bundles/cheats_01.json
-bundles/cheats_02.json
-bundles/cheats_03.json
-bundles/cheats_04.json
-bundles/cheats_05.json
-bundles/cheats_06.json
-bundles/cheats_07.json
-bundles/cheats_08.json
-bundles/cheats_09.json
+webkittyjb/index.html
 
 NETWORK:
 *
